@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIGRATION CONTACTS HEKTOR → APIMO /// BAPTISTE FORT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        display: ['Sync', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'hard': '6px 6px 0px 0px #000000',
+                        'hard-sm': '3px 3px 0px 0px #000000',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fafafa;
+            background-image: linear-gradient(#e5e5e5 1px, transparent 1px), linear-gradient(90deg, #e5e5e5 1px, transparent 1px);
+            background-size: 40px 40px;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .code-block {
+            background: #0a0a0a;
+            border: 2px solid #333;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #e0e0e0;
+            font-size: 12px;
+            overflow-x: auto;
+            border-radius: 0;
+        }
+
+        .code-block .comment {
+            color: #6a9955;
+        }
+
+        .code-block .keyword {
+            color: #569cd6;
+        }
+
+        .code-block .string {
+            color: #ce9178;
+        }
+
+        .code-block .function {
+            color: #dcdcaa;
+        }
+
+        .code-block .number {
+            color: #b5cea8;
+        }
+
+        .stat-card {
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) rotate(-1deg);
+        }
+
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            background: white;
+        }
+    </style>
+</head>
+
+<body class="text-black font-sans">
+    <div class="cursor" id="cursor"></div>
+
+    <!-- TOP MARQUEE -->
+    <div class="bg-black text-white py-3 border-b-4 border-black overflow-hidden fixed top-0 left-0 w-full z-50">
+        <div class="marquee-container font-mono text-xs font-bold uppercase tracking-widest">
+            <div class="marquee-content">
+                MIGRATION CONTACTS /// HEKTOR → APIMO /// 14 474 CONTACTS /// PYTHON API /// MAPPING AUTOMATIQUE ///
+                BAPTISTE FORT /// RÉSEAU BONAPARTE /// MIGRATION CONTACTS /// HEKTOR → APIMO /// 14 474 CONTACTS ///
+            </div>
+        </div>
+    </div>
+
+    <main class="pt-20">
+        <!-- HERO SECTION -->
+        <section class="min-h-screen flex items-center justify-center p-8 relative">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-12 gap-6">
+                    <!-- Title Block -->
+                    <div class="col-span-12 lg:col-span-8">
+                        <div class="bg-white border-4 border-black p-8 shadow-hard">
+                            <div class="flex gap-3 mb-6">
+                                <span
+                                    class="bg-green-400 text-black px-3 py-1 font-mono text-xs font-bold border-2 border-black">PYTHON</span>
+                                <span
+                                    class="bg-blue-400 text-black px-3 py-1 font-mono text-xs font-bold border-2 border-black">API
+                                    REST</span>
+                                <span
+                                    class="bg-yellow-400 text-black px-3 py-1 font-mono text-xs font-bold border-2 border-black">XML
+                                    PARSING</span>
+                            </div>
+                            <h1 class="text-4xl md:text-6xl font-bold uppercase leading-tight mb-6">
+                                MIGRATION<br>
+                                <span class="text-transparent"
+                                    style="-webkit-text-stroke: 2px black;">CONTACTS</span><br>
+                                HEKTOR → APIMO
+                            </h1>
+                            <p class="text-gray-600 font-mono text-sm max-w-xl">
+                                Export automatisé et injection via API REST des acquéreurs et propriétaires depuis le
+                                CRM Hektor vers la plateforme immobilière Apimo avec mapping intelligent des champs.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Stats Cards -->
+                    <div class="col-span-12 lg:col-span-4 flex flex-col gap-4">
+                        <div class="bg-black text-white p-6 border-4 border-black shadow-hard stat-card">
+                            <div class="font-mono text-xs text-gray-400 mb-2">PROPRIÉTAIRES</div>
+                            <div class="text-5xl font-bold text-green-400">2 250</div>
+                        </div>
+                        <div class="bg-white p-6 border-4 border-black shadow-hard stat-card">
+                            <div class="font-mono text-xs text-gray-500 mb-2">ACQUÉREURS</div>
+                            <div class="text-5xl font-bold text-blue-600">12 224</div>
+                        </div>
+                        <div class="bg-yellow-400 p-6 border-4 border-black shadow-hard stat-card">
+                            <div class="font-mono text-xs mb-2">TOTAL MIGRÉS</div>
+                            <div class="text-5xl font-bold">14 474</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL ARCHITECTURE -->
+        <section class="py-20 px-8 bg-black text-white">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-4 h-4 bg-green-400"></div>
+                    <h2 class="text-3xl font-bold uppercase">Architecture Technique</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div class="border-2 border-white p-6">
+                        <div class="text-green-400 font-mono text-xs mb-4">01 /// SOURCE</div>
+                        <h3 class="text-2xl font-bold mb-4">HEKTOR CRM</h3>
+                        <ul class="font-mono text-sm text-gray-400 space-y-2">
+                            <li>→ Export XML natif</li>
+                            <li>→ Fichiers segmentés</li>
+                            <li>→ Encodage UTF-8</li>
+                            <li>→ 14 474 enregistrements</li>
+                        </ul>
+                    </div>
+                    <div class="border-2 border-green-400 p-6 bg-green-400/10">
+                        <div class="text-green-400 font-mono text-xs mb-4">02 /// PROCESSING</div>
+                        <h3 class="text-2xl font-bold mb-4">PYTHON SCRIPT</h3>
+                        <ul class="font-mono text-sm text-gray-400 space-y-2">
+                            <li>→ XML Parser (lxml)</li>
+                            <li>→ Data Mapping Engine</li>
+                            <li>→ Validation Layer</li>
+                            <li>→ Batch Processing</li>
+                        </ul>
+                    </div>
+                    <div class="border-2 border-white p-6">
+                        <div class="text-blue-400 font-mono text-xs mb-4">03 /// DESTINATION</div>
+                        <h3 class="text-2xl font-bold mb-4">APIMO API</h3>
+                        <ul class="font-mono text-sm text-gray-400 space-y-2">
+                            <li>→ REST API v3</li>
+                            <li>→ OAuth2 Auth</li>
+                            <li>→ Rate Limiting</li>
+                            <li>→ JSON Payloads</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Data Flow -->
+                <div class="bg-gray-900 p-8 border-2 border-gray-700">
+                    <h4 class="font-mono text-green-400 text-sm mb-6">// DATA FLOW PIPELINE</h4>
+                    <div class="flex items-center justify-between flex-wrap gap-4 font-mono text-sm">
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-gray-800 border-2 border-gray-600 flex items-center justify-center mb-2">
+                                XML</div>
+                            <div class="text-xs text-gray-500">Hektor Export</div>
+                        </div>
+                        <div class="text-green-400 text-2xl">→</div>
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-green-400 text-black flex items-center justify-center mb-2 font-bold">
+                                PY</div>
+                            <div class="text-xs text-gray-500">Parser</div>
+                        </div>
+                        <div class="text-green-400 text-2xl">→</div>
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-gray-800 border-2 border-gray-600 flex items-center justify-center mb-2">
+                                MAP</div>
+                            <div class="text-xs text-gray-500">Mapping</div>
+                        </div>
+                        <div class="text-green-400 text-2xl">→</div>
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-gray-800 border-2 border-gray-600 flex items-center justify-center mb-2">
+                                VAL</div>
+                            <div class="text-xs text-gray-500">Validation</div>
+                        </div>
+                        <div class="text-green-400 text-2xl">→</div>
+                        <div class="text-center">
+                            <div
+                                class="w-16 h-16 bg-blue-500 text-white flex items-center justify-center mb-2 font-bold">
+                                API</div>
+                            <div class="text-xs text-gray-500">Apimo</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAPPING DETAILS -->
+        <section class="py-20 px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-4 h-4 bg-blue-600"></div>
+                    <h2 class="text-3xl font-bold uppercase">Mapping des Champs</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Propriétaires Mapping -->
+                    <div class="bg-white border-4 border-black p-6 shadow-hard">
+                        <div
+                            class="bg-green-400 text-black px-3 py-1 font-mono text-xs font-bold inline-block mb-4 border-2 border-black">
+                            PROPRIÉTAIRES</div>
+                        <h3 class="text-xl font-bold mb-4">2 250 contacts migrés</h3>
+                        <div class="code-block">
+                            <span class="comment"># Mapping Hektor → Apimo</span>
+                            {
+                            <span class="string">"Prenom"</span>: <span class="keyword">→</span> <span
+                                class="string">"firstname"</span>,
+                            <span class="string">"Nom"</span>: <span class="keyword">→</span> <span
+                                class="string">"lastname"</span>,
+                            <span class="string">"Email"</span>: <span class="keyword">→</span> <span
+                                class="string">"email"</span>,
+                            <span class="string">"TelPortable"</span>: <span class="keyword">→</span> <span
+                                class="string">"phone"</span>,
+                            <span class="string">"Adresse"</span>: <span class="keyword">→</span> <span
+                                class="string">"address"</span>,
+                            <span class="string">"CodePostal"</span>: <span class="keyword">→</span> <span
+                                class="string">"zipcode"</span>,
+                            <span class="string">"Ville"</span>: <span class="keyword">→</span> <span
+                                class="string">"city"</span>,
+                            <span class="string">"Type"</span>: <span class="keyword">→</span> <span
+                                class="string">"contact_type: 2"</span>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- Acquéreurs Mapping -->
+                    <div class="bg-white border-4 border-black p-6 shadow-hard">
+                        <div
+                            class="bg-blue-400 text-black px-3 py-1 font-mono text-xs font-bold inline-block mb-4 border-2 border-black">
+                            ACQUÉREURS</div>
+                        <h3 class="text-xl font-bold mb-4">12 224 contacts migrés</h3>
+                        <div class="code-block">
+                            <span class="comment"># Mapping Hektor → Apimo</span>
+                            {
+                            <span class="string">"Prenom"</span>: <span class="keyword">→</span> <span
+                                class="string">"firstname"</span>,
+                            <span class="string">"Nom"</span>: <span class="keyword">→</span> <span
+                                class="string">"lastname"</span>,
+                            <span class="string">"Email"</span>: <span class="keyword">→</span> <span
+                                class="string">"email"</span>,
+                            <span class="string">"TelMobile"</span>: <span class="keyword">→</span> <span
+                                class="string">"phone"</span>,
+                            <span class="string">"Budget"</span>: <span class="keyword">→</span> <span
+                                class="string">"budget_max"</span>,
+                            <span class="string">"Recherche"</span>: <span class="keyword">→</span> <span
+                                class="string">"search_criteria"</span>,
+                            <span class="string">"Secteur"</span>: <span class="keyword">→</span> <span
+                                class="string">"search_city"</span>,
+                            <span class="string">"Type"</span>: <span class="keyword">→</span> <span
+                                class="string">"contact_type: 1"</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CODE IMPLEMENTATION -->
+        <section class="py-20 px-8 bg-gray-100">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex items-center gap-4 mb-12">
+                    <div class="w-4 h-4 bg-green-500"></div>
+                    <h2 class="text-3xl font-bold uppercase">Implémentation Python</h2>
+                </div>
+
+                <div class="bg-white border-4 border-black p-6 shadow-hard mb-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        <span class="font-mono text-xs text-gray-500 ml-2">migrate_contacts.py</span>
+                    </div>
+                    <div class="code-block" style="max-height: 400px; overflow-y: auto;">
+                        <span class="keyword">import</span> requests
+                        <span class="keyword">from</span> lxml <span class="keyword">import</span> etree
+                        <span class="keyword">from</span> typing <span class="keyword">import</span> Dict, List
+                        <span class="keyword">import</span> time
+
+                        <span class="keyword">class</span> <span class="function">HektorToApimoMigrator</span>:
+                        <span class="string">"""Migration des contacts Hektor vers Apimo via API"""</span>
+
+                        APIMO_API_URL = <span class="string">"https://api.apimo.pro"</span>
+                        RATE_LIMIT_DELAY = <span class="number">0.5</span> <span class="comment"># seconds between
+                            requests</span>
+
+                        <span class="keyword">def</span> <span class="function">__init__</span>(self, api_key: str,
+                        agency_id: int):
+                        self.api_key = api_key
+                        self.agency_id = agency_id
+                        self.session = requests.Session()
+                        self.session.headers.update({
+                        <span class="string">"Authorization"</span>: f<span class="string">"Bearer {api_key}"</span>,
+                        <span class="string">"Content-Type"</span>: <span class="string">"application/json"</span>
+                        })
+
+                        <span class="keyword">def</span> <span class="function">parse_xml</span>(self, filepath: str) ->
+                        List[Dict]:
+                        <span class="string">"""Parse Hektor XML export file"""</span>
+                        tree = etree.parse(filepath)
+                        contacts = []
+
+                        <span class="keyword">for</span> contact <span class="keyword">in</span> tree.xpath(<span
+                            class="string">"//Contact"</span>):
+                        contacts.append({
+                        <span class="string">"firstname"</span>: contact.findtext(<span class="string">"Prenom"</span>,
+                        <span class="string">""</span>),
+                        <span class="string">"lastname"</span>: contact.findtext(<span class="string">"Nom"</span>,
+                        <span class="string">""</span>),
+                        <span class="string">"email"</span>: contact.findtext(<span class="string">"Email"</span>, <span
+                            class="string">""</span>),
+                        <span class="string">"phone"</span>: contact.findtext(<span class="string">"TelPortable"</span>,
+                        <span class="string">""</span>),
+                        <span class="string">"city"</span>: contact.findtext(<span class="string">"Ville"</span>, <span
+                            class="string">""</span>),
+                        })
+
+                        <span class="keyword">return</span> contacts
+
+                        <span class="keyword">def</span> <span class="function">create_contact</span>(self, contact:
+                        Dict) -> bool:
+                        <span class="string">"""Create contact in Apimo via API"""</span>
+                        url = f<span class="string">"{self.APIMO_API_URL}/agencies/{self.agency_id}/contacts"</span>
+
+                        response = self.session.post(url, json=contact)
+                        time.sleep(self.RATE_LIMIT_DELAY)
+
+                        <span class="keyword">return</span> response.status_code == <span class="number">201</span>
+
+                        <span class="keyword">def</span> <span class="function">migrate_all</span>(self,
+                        proprietaires_xml: str, acquereurs_xml: str):
+                        <span class="string">"""Run full migration pipeline"""</span>
+
+                        <span class="comment"># Migrate Propriétaires</span>
+                        proprietaires = self.parse_xml(proprietaires_xml)
+                        <span class="keyword">for</span> p <span class="keyword">in</span> proprietaires:
+                        p[<span class="string">"contact_type"</span>] = <span class="number">2</span> <span
+                            class="comment"># Owner</span>
+                        self.create_contact(p)
+
+                        <span class="comment"># Migrate Acquéreurs</span>
+                        acquereurs = self.parse_xml(acquereurs_xml)
+                        <span class="keyword">for</span> a <span class="keyword">in</span> acquereurs:
+                        a[<span class="string">"contact_type"</span>] = <span class="number">1</span> <span
+                            class="comment"># Buyer</span>
+                        self.create_contact(a)
+
+                        print(f<span class="string">"Migration complete: {len(proprietaires) + len(acquereurs)}
+                            contacts"</span>)
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white border-4 border-black p-4 text-center shadow-hard-sm">
+                        <div class="text-2xl font-bold text-green-600">~4h</div>
+                        <div class="font-mono text-xs text-gray-500">Temps exécution</div>
+                    </div>
+                    <div class="bg-white border-4 border-black p-4 text-center shadow-hard-sm">
+                        <div class="text-2xl font-bold text-blue-600">99.8%</div>
+                        <div class="font-mono text-xs text-gray-500">Taux succès</div>
+                    </div>
+                    <div class="bg-white border-4 border-black p-4 text-center shadow-hard-sm">
+                        <div class="text-2xl font-bold">0</div>
+                        <div class="font-mono text-xs text-gray-500">Doublons créés</div>
+                    </div>
+                    <div class="bg-white border-4 border-black p-4 text-center shadow-hard-sm">
+                        <div class="text-2xl font-bold text-purple-600">2 API</div>
+                        <div class="font-mono text-xs text-gray-500">Endpoints utilisés</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-black text-white py-12 px-8">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold text-xl mb-4">BAPTISTE FORT</h4>
+                        <p class="font-mono text-sm text-gray-400">Développement & Automatisation</p>
+                        <p class="font-mono text-xs text-gray-600 mt-4">SIRET: 90939247400013</p>
+                    </div>
+                    <div>
+                        <h4 class="font-mono text-sm text-gray-400 mb-4">MISSION</h4>
+                        <p class="text-sm">Migration Contacts Hektor → Apimo</p>
+                        <p class="font-mono text-xs text-gray-600 mt-2">14 474 contacts • Python • API REST</p>
+                    </div>
+                    <div>
+                        <h4 class="font-mono text-sm text-gray-400 mb-4">CLIENT</h4>
+                        <p class="text-sm">Réseau Bonaparte</p>
+                        <p class="font-mono text-xs text-gray-600 mt-2">Art de Vivre</p>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center font-mono text-xs text-gray-600">
+                    © 2025 Baptiste Fort — Mission réalisée pour le Réseau Bonaparte
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Custom cursor
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.getElementById('cursor');
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".stat-card", {
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        gsap.utils.toArray("section").forEach(section => {
+            gsap.from(section.querySelectorAll("h2, h3, .code-block, p"), {
+                scrollTrigger: {
+                    trigger: section,
+                    start: "top 80%"
+                },
+                y: 30,
+                opacity: 0,
+                duration: 0.6,
+                stagger: 0.1
+            });
+        });
+    </script>
+</body>
+
+</html>

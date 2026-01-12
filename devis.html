@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVIS /// Migration Contacts Hektor Apimo</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #f5f5f5;
+            color: #1a1a1a;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background: white;
+            padding: 15mm;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8mm;
+            border-bottom: 3px solid #1a1a1a;
+            padding-bottom: 5mm;
+        }
+
+        .title {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .title span {
+            color: #3B82F6;
+        }
+
+        .meta {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .meta strong {
+            color: #3B82F6;
+        }
+
+        .badge {
+            background: #FACC15;
+            border: 2px solid black;
+            padding: 2px 8px;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 3mm;
+        }
+
+        .parties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5mm;
+            margin-bottom: 8mm;
+        }
+
+        .party {
+            padding: 4mm;
+            border: 2px solid #1a1a1a;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+        }
+
+        .party.from {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .party h3 {
+            font-size: 11px;
+            margin-bottom: 3mm;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2mm;
+        }
+
+        .party .name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2mm;
+        }
+
+        .party.from .name {
+            color: #84CC16;
+        }
+
+        .table {
+            border: 3px solid #1a1a1a;
+            margin-bottom: 5mm;
+        }
+
+        .table-header {
+            display: grid;
+            grid-template-columns: 1fr 80px;
+            background: #1a1a1a;
+            color: white;
+            font-family: 'Space Mono', monospace;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3mm;
+        }
+
+        .table-body {
+            padding: 4mm;
+        }
+
+        .table-body h4 {
+            font-size: 14px;
+            margin-bottom: 3mm;
+        }
+
+        .table-body ul {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            margin-left: 4mm;
+            color: #666;
+        }
+
+        .table-body li {
+            margin-bottom: 1mm;
+        }
+
+        .table-footer {
+            display: grid;
+            grid-template-columns: 1fr 80px;
+            border-top: 3px solid #1a1a1a;
+            background: #f5f5f5;
+        }
+
+        .table-footer div {
+            padding: 3mm;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+        }
+
+        .table-footer div:first-child {
+            text-align: right;
+            border-right: 3px solid #1a1a1a;
+            font-size: 10px;
+        }
+
+        .table-footer div:last-child {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        .bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5mm;
+        }
+
+        .notes {
+            padding: 4mm;
+            border: 2px solid #ddd;
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            background: #fafafa;
+        }
+
+        .signature {
+            padding: 4mm;
+            border: 2px dashed #3B82F6;
+            position: relative;
+        }
+
+        .signature h4 {
+            font-size: 10px;
+            color: #3B82F6;
+            margin-bottom: 2mm;
+        }
+
+        .signature .box {
+            height: 25mm;
+            border: 1px solid #eee;
+            background: #fafafa;
+            margin-bottom: 2mm;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #3B82F6;
+            padding-top: 2mm;
+        }
+
+        .total-row .amount {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 5mm;
+            padding-top: 3mm;
+            border-top: 1px solid #ddd;
+            font-family: 'Space Mono', monospace;
+            font-size: 8px;
+            color: #888;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <div class="header">
+            <div>
+                <div class="badge">DEVIS ESTIMATIF</div>
+                <div class="title">DE<span>VIS</span></div>
+                <div style="font-family: 'Space Mono', monospace; font-size: 10px; color: #888; margin-top: 2mm;">
+                    Document Prévisionnel</div>
+            </div>
+            <div class="meta">
+                <div>N° <strong>DEV-2025-12-003</strong></div>
+                <div>Date: <strong>12/01/2026</strong></div>
+                <div>Validité: <strong>12/02/2026</strong></div>
+            </div>
+        </div>
+
+        <div class="parties">
+            <div class="party from">
+                <h3>PRESTATAIRE</h3>
+                <div class="name">BAPTISTE FORT</div>
+                <div>Développement & Automatisation</div>
+                <div style="margin-top: 2mm;">1 RUE DU ROI DAGOBERT</div>
+                <div>94130 NOGENT-SUR-MARNE</div>
+                <div style="margin-top: 2mm; opacity: 0.7;">SIRET: 90939247400013</div>
+            </div>
+            <div class="party">
+                <h3>CLIENT</h3>
+                <div class="name">RÉSEAU BONAPARTE</div>
+                <div>SAS au capital de 12 829,00 €</div>
+                <div style="margin-top: 2mm;">26 AVENUE JEAN KUNTZMANN</div>
+                <div>38330 MONTBONNOT-SAINT-MARTIN</div>
+                <div style="margin-top: 2mm; color: #888;">SIRET: 839 121 126 00024</div>
+            </div>
+        </div>
+
+        <div class="table">
+            <div class="table-header">
+                <div>DÉSIGNATION</div>
+                <div style="text-align: right;">MONTANT HT</div>
+            </div>
+            <div class="table-body">
+                <h4>Migration Contacts Hektor → Apimo (14 474 contacts)</h4>
+                <ul>
+                    <li>Développement script Python de parsing XML</li>
+                    <li>Extraction et nettoyage des 2 250 propriétaires</li>
+                    <li>Extraction et nettoyage des 12 224 acquéreurs</li>
+                    <li>Mapping intelligent des champs Hektor → Apimo</li>
+                    <li>Intégration API REST Apimo avec gestion rate limiting</li>
+                    <li>Validation des données et dédoublonnage</li>
+                    <li>Rapport de migration détaillé</li>
+                    <li>Support post-migration (corrections si nécessaire)</li>
+                </ul>
+            </div>
+            <div class="table-footer">
+                <div>TOTAL HT</div>
+                <div>1 400,00 €</div>
+            </div>
+        </div>
+
+        <div class="bottom">
+            <div class="notes">
+                <strong>Notes :</strong><br><br>
+                • Durée estimée : 4 jours<br>
+                • TVA non applicable (art. 293 B du CGI)<br>
+                • Paiement à réception de facture
+            </div>
+            <div class="signature">
+                <div
+                    style="position: absolute; top: 0; right: 0; background: #3B82F6; color: white; font-size: 8px; padding: 1mm 2mm; font-family: 'Space Mono', monospace;">
+                    BON POUR ACCORD</div>
+                <h4>Signature Client</h4>
+                <div class="box"></div>
+                <div class="total-row">
+                    <span style="font-size: 10px;">Net à payer</span>
+                    <span class="amount">1 400,00 €</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Baptiste Fort — SIRET 90939247400013 — Document généré le 12/01/2026
+        </div>
+    </div>
+</body>
+
+</html>
